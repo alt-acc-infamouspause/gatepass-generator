@@ -1,0 +1,675 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SMVDU Gate Pass Portal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Outfit:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <script>
+      (function () {
+        var t =
+          localStorage.getItem("smvdu-theme") ||
+          (window.matchMedia("(prefers-color-scheme: dark)").matches
+            ? "dark"
+            : "light");
+        document.documentElement.setAttribute("data-theme", t);
+      })();
+    </script>
+  </head>
+  <body>
+    <!-- NAVBAR -->
+    <nav class="navbar">
+      <div class="nav-inner">
+        <div class="nav-brand">
+          <img
+            src="./image.png"
+            alt="SMVDU"
+            class="nav-logo"
+            onerror="this.style.display = 'none'"
+          />
+          <div class="nav-brand-text">
+            <span class="nav-title">SMVDU</span>
+            <span class="nav-sub">Hostel Management Portal</span>
+          </div>
+        </div>
+        <div class="nav-right">
+          <div class="nav-badge">
+            <span class="status-dot"></span>System Online
+          </div>
+          <button
+            class="theme-toggle"
+            id="themeToggle"
+            aria-label="Toggle dark mode"
+          >
+            <svg
+              class="icon-moon"
+              width="17"
+              height="17"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+            >
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+            </svg>
+            <svg
+              class="icon-sun"
+              width="17"
+              height="17"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+            >
+              <circle cx="12" cy="12" r="5" />
+              <line x1="12" y1="1" x2="12" y2="3" />
+              <line x1="12" y1="21" x2="12" y2="23" />
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+              <line x1="1" y1="12" x2="3" y2="12" />
+              <line x1="21" y1="12" x2="23" y2="12" />
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-bg">
+        <div class="hero-mountains">
+          <svg
+            viewBox="0 0 1440 220"
+            preserveAspectRatio="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              d="M0,180 L120,120 L240,150 L360,80 L480,110 L600,40 L720,80 L840,30 L960,70 L1080,20 L1200,60 L1320,40 L1440,55 L1440,220 L0,220Z"
+              fill="rgba(255,255,255,0.03)"
+            />
+            <path
+              d="M0,200 L180,145 L300,165 L420,105 L560,130 L680,70 L800,100 L920,55 L1040,85 L1160,45 L1280,75 L1440,60 L1440,220 L0,220Z"
+              fill="rgba(255,255,255,0.04)"
+            />
+          </svg>
+        </div>
+        <div class="hero-glow hero-glow-1"></div>
+        <div class="hero-glow hero-glow-2"></div>
+      </div>
+      <div class="hero-content">
+        <div class="hero-pill">
+          <svg width="7" height="7" viewBox="0 0 8 8">
+            <circle cx="4" cy="4" r="4" fill="#f59e0b" />
+          </svg>
+          Hostel Gate Pass System
+        </div>
+        <h1 class="hero-heading">
+          Your Pass Out,<br /><em>Instantly Generated</em>
+        </h1>
+        <p class="hero-desc">
+          Fill in your hostel details below and get a gate pass<br />in seconds
+          — ready to download or print.
+        </p>
+        <div class="hero-stats">
+          <div class="stat">
+            <span class="stat-num">24 / 7</span
+            ><span class="stat-label">System Access</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat">
+            <span class="stat-num">Instant</span
+            ><span class="stat-label">PDF Export</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat">
+            <span class="stat-num">Secure</span
+            ><span class="stat-label">QR Verified</span>
+          </div>
+        </div>
+      </div>
+      <div class="hero-scroll-hint">
+        <span>Fill the form below</span>
+        <svg
+          width="15"
+          height="15"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+        >
+          <path d="M12 5v14M5 12l7 7 7-7" />
+        </svg>
+      </div>
+    </section>
+
+    <!-- MAIN -->
+    <main class="main-content">
+      <div class="site-wrapper">
+        <div class="form-section" id="formSection">
+          <!-- FORM CARD -->
+          <div class="form-card">
+            <div class="form-card-header">
+              <div class="form-card-icon">
+                <svg
+                  width="21"
+                  height="21"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <path
+                    d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"
+                  />
+                  <polyline points="14 2 14 8 20 8" />
+                  <line x1="16" y1="13" x2="8" y2="13" />
+                  <line x1="16" y1="17" x2="8" y2="17" />
+                </svg>
+              </div>
+              <div>
+                <h2 class="form-card-title">Student Details</h2>
+                <p class="form-card-sub">
+                  All fields are required for gate pass issuance
+                </p>
+              </div>
+            </div>
+
+            <form id="gatepassForm" novalidate>
+              <!-- Personal -->
+              <div class="form-section-label">
+                <svg
+                  width="12"
+                  height="12"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.5"
+                >
+                  <circle cx="12" cy="8" r="4" />
+                  <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7" />
+                </svg>
+                Personal Information
+              </div>
+              <div class="form-row">
+                <div class="input-group">
+                  <label for="enrolmentNo">Enrolment No.</label>
+                  <div class="input-wrap">
+                    <svg
+                      class="input-icon"
+                      width="14"
+                      height="14"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                    >
+                      <rect x="3" y="4" width="18" height="18" rx="2" />
+                      <line x1="16" y1="2" x2="16" y2="6" />
+                      <line x1="8" y1="2" x2="8" y2="6" />
+                      <line x1="3" y1="10" x2="21" y2="10" />
+                    </svg>
+                    <input
+                      type="text"
+                      id="enrolmentNo"
+                      placeholder="Enter enrolment number"
+                      required
+                    />
+                  </div>
+                </div>
+                <div class="input-group">
+                  <label for="studentName">Full Name</label>
+                  <div class="input-wrap">
+                    <svg
+                      class="input-icon"
+                      width="14"
+                      height="14"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                    >
+                      <circle cx="12" cy="8" r="4" />
+                      <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7" />
+                    </svg>
+                    <input
+                      type="text"
+                      id="studentName"
+                      placeholder="Enter full name"
+                      required
+                    />
+                  </div>
+                </div>
+              </div>
+
+              <!-- Hostel -->
+              <div class="form-section-label" style="margin-top: 24px">
+                <svg
+                  width="12"
+                  height="12"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.5"
+                >
+                  <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+                  <polyline points="9 22 9 12 15 12 15 22" />
+                </svg>
+                Hostel Details
+              </div>
+              <div class="form-row">
+                <div class="input-group">
+                  <label for="hostel">Hostel</label>
+                  <div class="input-wrap select-wrap">
+                    <svg
+                      class="input-icon"
+                      width="14"
+                      height="14"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                    >
+                      <path
+                        d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"
+                      />
+                    </svg>
+                    <select id="hostel" required>
+                      <option value="">Select hostel</option>
+                      <option value="Basohli Boys Hostel">
+                        Basohli Boys Hostel
+                      </option>
+                      <option value="Vindhyachal Boys Hostel">
+                        Vindhyachal Boys Hostel
+                      </option>
+                      <option value="Nilgiri Boys Hostel">
+                        Nilgiri Boys Hostel
+                      </option>
+                      <option value="Kailash Boys Hostel">
+                        Kailash Boys Hostel
+                      </option>
+                      <option value="Trikuta Boys Hostel">
+                        Trikuta Boys Hostel
+                      </option>
+                    </select>
+                    <svg
+                      class="select-arrow"
+                      width="13"
+                      height="13"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2.5"
+                    >
+                      <polyline points="6 9 12 15 18 9" />
+                    </svg>
+                  </div>
+                </div>
+                <div class="input-group">
+                  <label for="building">Building</label>
+                  <div class="input-wrap select-wrap">
+                    <svg
+                      class="input-icon"
+                      width="14"
+                      height="14"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                    >
+                      <rect x="4" y="2" width="16" height="20" rx="1" />
+                      <path d="M8 7h2M14 7h2M8 11h2M14 11h2" />
+                    </svg>
+                    <select id="building" required disabled>
+                      <option value="">Select hostel first</option>
+                    </select>
+                    <svg
+                      class="select-arrow"
+                      width="13"
+                      height="13"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2.5"
+                    >
+                      <polyline points="6 9 12 15 18 9" />
+                    </svg>
+                  </div>
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="input-group">
+                  <label for="floor">Floor</label>
+                  <div class="input-wrap">
+                    <svg
+                      class="input-icon"
+                      width="14"
+                      height="14"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                    >
+                      <line x1="3" y1="6" x2="21" y2="6" />
+                      <line x1="3" y1="12" x2="21" y2="12" />
+                      <line x1="3" y1="18" x2="21" y2="18" />
+                    </svg>
+                    <input
+                      type="text"
+                      id="floor"
+                      placeholder="Enter floor number"
+                      required
+                    />
+                  </div>
+                </div>
+                <div class="input-group">
+                  <label for="roomNo">Room No.</label>
+                  <div class="input-wrap">
+                    <svg
+                      class="input-icon"
+                      width="14"
+                      height="14"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                    >
+                      <rect x="2" y="3" width="20" height="18" rx="2" />
+                      <path d="M12 3v18M2 12h8" />
+                    </svg>
+                    <input
+                      type="text"
+                      id="roomNo"
+                      placeholder="Enter room number"
+                      required
+                    />
+                  </div>
+                </div>
+              </div>
+
+              <!-- Validity duration -->
+              <div class="form-section-label" style="margin-top: 24px">
+                <svg
+                  width="12"
+                  height="12"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.5"
+                >
+                  <circle cx="12" cy="12" r="10" />
+                  <polyline points="12 6 12 12 16 14" />
+                </svg>
+                Pass Validity
+              </div>
+              <div class="form-row single">
+                <div class="input-group">
+                  <label for="validity">Valid Duration (from now)</label>
+                  <div class="input-wrap select-wrap">
+                    <svg
+                      class="input-icon"
+                      width="14"
+                      height="14"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                    >
+                      <circle cx="12" cy="12" r="10" />
+                      <polyline points="12 6 12 12 16 14" />
+                    </svg>
+                    <select id="validity" required>
+                      <option value="">Select duration</option>
+                      <option value="3">3 Hours</option>
+                      <option value="6">6 Hours</option>
+                      <option value="12">12 Hours</option>
+                      <option value="24">24 Hours</option>
+                    </select>
+                    <svg
+                      class="select-arrow"
+                      width="13"
+                      height="13"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2.5"
+                    >
+                      <polyline points="6 9 12 15 18 9" />
+                    </svg>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Purpose -->
+              <div class="form-section-label" style="margin-top: 24px">
+                <svg
+                  width="12"
+                  height="12"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.5"
+                >
+                  <path d="M9 11l3 3L22 4" />
+                  <path
+                    d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"
+                  />
+                </svg>
+                Visit Purpose
+              </div>
+              <div class="form-row single">
+                <div class="input-group">
+                  <label for="purpose">Reason for Going Out</label>
+                  <div class="input-wrap">
+                    <svg
+                      class="input-icon"
+                      width="14"
+                      height="14"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                    >
+                      <path
+                        d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"
+                      />
+                      <path
+                        d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"
+                      />
+                    </svg>
+                    <input
+                      type="text"
+                      id="purpose"
+                      placeholder="Enter purpose of visit"
+                      required
+                    />
+                  </div>
+                </div>
+              </div>
+
+              <button type="submit" class="generate-btn">
+                <span>Generate Gate Pass</span>
+                <div class="btn-icon-wrap">
+                  <svg
+                    width="15"
+                    height="15"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.5"
+                  >
+                    <path d="M5 12h14M12 5l7 7-7 7" />
+                  </svg>
+                </div>
+              </button>
+            </form>
+          </div>
+
+          <!-- SIDEBAR -->
+          <div class="info-sidebar">
+            <div class="info-card">
+              <div class="info-card-icon amber">
+                <svg
+                  width="19"
+                  height="19"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <circle cx="12" cy="12" r="10" />
+                  <line x1="12" y1="8" x2="12" y2="12" />
+                  <line x1="12" y1="16" x2="12.01" y2="16" />
+                </svg>
+              </div>
+              <h3>How it works</h3>
+              <ol class="info-steps">
+                <li>Fill in your enrolment number and personal details</li>
+                <li>Select your hostel — building fills automatically</li>
+                <li>Choose validity duration and type your purpose</li>
+                <li>Download as PDF or print directly to carry</li>
+              </ol>
+            </div>
+            <div class="info-card">
+              <div class="info-card-icon blue">
+                <svg
+                  width="19"
+                  height="19"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                </svg>
+              </div>
+              <h3>Validity and Rules</h3>
+              <ul class="info-list">
+                <li>Choose validity: <strong>3, 6, 12 or 24 hours</strong></li>
+                <li>Must be carried outside the hostel at all times</li>
+                <li>Present to security personnel at the gate</li>
+                <li>Misuse may lead to disciplinary action</li>
+              </ul>
+            </div>
+            <div class="info-card highlight-card">
+              <div class="highlight-icon-text">SMVDU</div>
+              <p class="highlight-text">
+                Shri Mata Vaishno Devi University — nestled in the Trikuta
+                Mountains of Reasi, Jammu and Kashmir
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- ACTION BAR -->
+        <div class="action-bar" id="actionButtons" style="display: none">
+          <div class="action-bar-inner">
+            <div class="action-bar-label">
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.5"
+              >
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+                <polyline points="22 4 12 14.01 9 11.01" />
+              </svg>
+              Gate pass generated successfully
+            </div>
+            <div class="action-btns">
+              <button
+                id="downloadPdfBtn"
+                class="action-btn download-btn"
+                type="button"
+              >
+                <svg
+                  width="14"
+                  height="14"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.5"
+                >
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                  <polyline points="7 10 12 15 17 10" />
+                  <line x1="12" y1="15" x2="12" y2="3" />
+                </svg>
+                Download PDF
+              </button>
+              <button id="printBtn" class="action-btn print-btn" type="button">
+                <svg
+                  width="14"
+                  height="14"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.5"
+                >
+                  <polyline points="6 9 6 2 18 2 18 9" />
+                  <path
+                    d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"
+                  />
+                  <rect x="6" y="14" width="12" height="8" />
+                </svg>
+                Print
+              </button>
+              <button id="resetBtn" class="action-btn reset-btn" type="button">
+                <svg
+                  width="14"
+                  height="14"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.5"
+                >
+                  <polyline points="1 4 1 10 7 10" />
+                  <path d="M3.51 15a9 9 0 1 0 .49-3.51" />
+                </svg>
+                New Pass
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div id="previewSection"></div>
+      </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <img
+            src="./image.png"
+            alt="SMVDU"
+            class="footer-logo"
+            onerror="this.style.display = 'none'"
+          />
+          <div>
+            <div class="footer-name">Shri Mata Vaishno Devi University</div>
+            <div class="footer-addr">
+              Katra, Reasi, Jammu and Kashmir — 182320
+            </div>
+          </div>
+        </div>
+        <div class="footer-note">
+          Hostel Management Portal · For internal use only
+        </div>
+      </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.9.2/html2pdf.bundle.min.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
